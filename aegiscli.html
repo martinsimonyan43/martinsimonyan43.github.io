@@ -338,78 +338,212 @@
                 Current Features
                 <span class="title-line"></span>
             </h2>
-            <div class="features-grid">
-                <div class="feature-card" data-tilt>
-                    <div class="card-glow"></div>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
-                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2"/>
-                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Scanner Module</h3>
-                    <ul class="feature-list">
-                        <li><strong>Host Discovery</strong> — ICMP echo (raw sockets, provides TTL), TCP fallback on ports 22/80/443 for no-root environments, CIDR range support, TTL-based OS fingerprinting</li>
-                        <li><strong>Port Scanner</strong> — async TCP connect via asyncio, semaphore-controlled concurrency (400 cap), flexible port targeting</li>
-                        <li>Banner grabbing — passive read (SSH, FTP, SMTP, Redis etc.), HTTP GET probe, SSL/TLS upgrade with SNI</li>
-                        <li><strong>Service Discovery</strong> — banner strings parsed into structured identity (protocol, software, version); included in JSON log output alongside raw banner; <code style="font-family:'Fira Code',monospace;color:var(--accent-purple);font-size:0.85em">service</code> is <code style="font-family:'Fira Code',monospace;color:var(--accent-purple);font-size:0.85em">null</code> when banner is empty or unrecognised</li>
-                        <li>Two-step detection — plain TCP confirms open status, banner grab fully decoupled</li>
-                        <li>Verbose diagnostics across both submodules — per-host method/result, per-port banner status</li>
-                    </ul>
+
+            <!-- ── MODULE SHOWCASE ────────────────────────────── -->
+            <div class="module-showcase">
+                <div class="showcase-section-label">
+                    <span class="showcase-pip"></span>
+                    Active Modules
                 </div>
-                <div class="feature-card" data-tilt>
-                    <div class="card-glow"></div>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
-                            <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
+                <div class="module-cards">
+
+                    <!-- Scanner -->
+                    <div class="module-card scanner-card">
+                        <div class="module-bg-glow"></div>
+                        <div class="module-card-header">
+                            <div class="module-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="module-header-meta">
+                                <h3 class="module-name">Scanner</h3>
+                                <div class="module-status-row">
+                                    <span class="module-status-badge in-progress">
+                                        <span class="status-pip"></span>In Progress
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-subtools-strip">
+                            <span class="mst active">Port</span>
+                            <span class="mst active">Host</span>
+                            <span class="mst planned">UDP</span>
+                        </div>
+                        <div class="module-divider"></div>
+                        <div class="module-feature-groups">
+                            <div class="feature-group">
+                                <div class="fgroup-title">Host Discovery</div>
+                                <ul class="fgroup-list">
+                                    <li>ICMP echo with raw sockets + TTL extraction</li>
+                                    <li>TCP fallback on 22/80/443 (no-root environments)</li>
+                                    <li>CIDR range support + TTL-based OS fingerprinting</li>
+                                </ul>
+                            </div>
+                            <div class="feature-group">
+                                <div class="fgroup-title">Port Scanner</div>
+                                <ul class="fgroup-list">
+                                    <li>Async TCP connect via asyncio</li>
+                                    <li>Semaphore-controlled concurrency (400 cap)</li>
+                                    <li>Flexible port targeting + two-step detection</li>
+                                </ul>
+                            </div>
+                            <div class="feature-group">
+                                <div class="fgroup-title">Service Detection</div>
+                                <ul class="fgroup-list">
+                                    <li>Banner grabbing — SSH, FTP, SMTP, Redis &amp; more</li>
+                                    <li>HTTP GET probe + SSL/TLS upgrade with SNI</li>
+                                    <li>Structured identity: protocol, software, version</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="module-footer-note">
+                            <span class="module-flag">-v</span>
+                            Verbose diagnostics — per-host method/result, per-port banner status
+                        </div>
                     </div>
-                    <h3 class="feature-title">Profiler Module <span class="feature-badge-new">NEW</span></h3>
-                    <ul class="feature-list">
-                        <li>WHOIS / RDAP Lookup with intelligent fallback</li>
-                        <li>DNS Resolver (A/AAAA, MX, TXT, NS, CNAME, SOA)</li>
-                        <li>Reverse DNS (PTR) Lookups</li>
-                        <li>Web Fingerprinter with SSL/TLS inspection</li>
-                        <li>HTTP header profiling and cookie parsing</li>
-                        <li><strong>Response body analysis</strong> — meta tag extraction, framework path signature matching, HTML root attribute detection (Angular, React SSR); <code style="font-family:'Fira Code',monospace;color:var(--accent-purple);font-size:0.85em">body_signals</code> included in JSON output</li>
-                    </ul>
-                </div>
-                <div class="feature-card" data-tilt>
-                    <div class="card-glow"></div>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
-                            <path d="M3 9h18M9 3v18" stroke="currentColor" stroke-width="2"/>
-                        </svg>
+
+                    <!-- Profiler -->
+                    <div class="module-card profiler-card">
+                        <div class="module-bg-glow"></div>
+                        <div class="module-card-header">
+                            <div class="module-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="module-header-meta">
+                                <h3 class="module-name">Profiler <span class="module-new-tag">NEW</span></h3>
+                                <div class="module-status-row">
+                                    <span class="module-status-badge active">
+                                        <span class="status-pip"></span>Active
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-subtools-strip">
+                            <span class="mst active">WHOIS</span>
+                            <span class="mst active">DNS</span>
+                            <span class="mst active">Web</span>
+                        </div>
+                        <div class="module-divider"></div>
+                        <div class="module-feature-groups">
+                            <div class="feature-group">
+                                <div class="fgroup-title">WHOIS / RDAP</div>
+                                <ul class="fgroup-list">
+                                    <li>Intelligent WHOIS ↔ RDAP fallback</li>
+                                    <li>Full registration data extraction</li>
+                                </ul>
+                            </div>
+                            <div class="feature-group">
+                                <div class="fgroup-title">DNS Resolver</div>
+                                <ul class="fgroup-list">
+                                    <li>A/AAAA, MX, TXT, NS, CNAME, SOA records</li>
+                                    <li>Reverse DNS (PTR) lookups</li>
+                                </ul>
+                            </div>
+                            <div class="feature-group">
+                                <div class="fgroup-title">Web Fingerprinter</div>
+                                <ul class="fgroup-list">
+                                    <li>SSL/TLS inspection + certificate field extraction</li>
+                                    <li>HTTP header profiling + cookie parsing</li>
+                                    <li>Framework detection via body signals</li>
+                                    <li>Meta tags, path signatures, root attributes</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="module-footer-note">
+                            <span class="module-flag">--log</span>
+                            Structured JSON output to <code>~/.aegiscli/logs</code>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Framework Capabilities</h3>
-                    <ul class="feature-list">
-                        <li>Verbose Mode (-v) for step-by-step execution</li>
-                        <li>Structured JSON logging (--log) to ~/.aegiscli/logs</li>
-                        <li>Centralized color-coded terminal output</li>
-                        <li>ABC-enforced submodule contracts — fetch(), display(), export(), result()</li>
-                        <li>Packaged as pip-installable Python project</li>
-                    </ul>
-                </div>
-                <div class="feature-card" data-tilt>
-                    <div class="card-glow"></div>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Design Principles</h3>
-                    <ul class="feature-list">
-                        <li>No global mutable state</li>
-                        <li>Isolated tool modules with uniform ABC interfaces</li>
-                        <li>Errors always visible — never silently swallowed</li>
-                        <li>Predictable output for automation and scripting</li>
-                        <li>Consistent CLI patterns across all modules</li>
-                    </ul>
+
                 </div>
             </div>
+
+            <!-- ── FRAMEWORK SHOWCASE ─────────────────────────── -->
+            <div class="framework-showcase">
+                <div class="showcase-section-label">
+                    <span class="showcase-pip"></span>
+                    Framework
+                </div>
+                <div class="framework-panels">
+
+                    <!-- Capabilities -->
+                    <div class="framework-panel">
+                        <div class="framework-panel-header">
+                            <div class="framework-panel-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M3 9h18M9 3v18" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <h3>Framework Capabilities</h3>
+                        </div>
+                        <ul class="fw-list">
+                            <li>
+                                <span class="fw-check">✓</span>
+                                <div><strong>Verbose Mode (-v)</strong> — step-by-step execution trace across all modules</div>
+                            </li>
+                            <li>
+                                <span class="fw-check">✓</span>
+                                <div><strong>Structured JSON logging (--log)</strong> to <code>~/.aegiscli/logs</code></div>
+                            </li>
+                            <li>
+                                <span class="fw-check">✓</span>
+                                <div><strong>Color-coded terminal output</strong> via centralized formatter.py</div>
+                            </li>
+                            <li>
+                                <span class="fw-check">✓</span>
+                                <div><strong>ABC-enforced submodule contracts</strong> — fetch(), display(), export(), result()</div>
+                            </li>
+                            <li>
+                                <span class="fw-check">✓</span>
+                                <div><strong>Packaged as pip-installable</strong> Python project</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Design Principles -->
+                    <div class="framework-panel">
+                        <div class="framework-panel-header">
+                            <div class="framework-panel-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <h3>Design Principles</h3>
+                        </div>
+                        <div class="principle-pill-grid">
+                            <div class="principle-pill">
+                                <span class="ppill-dot"></span>
+                                No global mutable state
+                            </div>
+                            <div class="principle-pill">
+                                <span class="ppill-dot"></span>
+                                Isolated modules, uniform ABC interfaces
+                            </div>
+                            <div class="principle-pill">
+                                <span class="ppill-dot"></span>
+                                Errors always visible — never silently swallowed
+                            </div>
+                            <div class="principle-pill">
+                                <span class="ppill-dot"></span>
+                                Predictable output for automation and scripting
+                            </div>
+                            <div class="principle-pill">
+                                <span class="ppill-dot"></span>
+                                Consistent CLI patterns across all modules
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
     </section>
 

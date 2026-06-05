@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
-   STYLE.CSS — Index page specific styles
-   Aegis Martin Portfolio
-   ═══════════════════════════════════════════════════════════ */
+ *  STYLE.CSS — Index page specific styles
+ *  Aegis Martin Portfolio
+ *  ═══════════════════════════════════════════════════════════ */
 
 
 /* ── HERO SECTION ───────────────────────────────────────────── */
@@ -215,6 +215,7 @@
 
 .cert-card:nth-child(1) { animation-delay: 0.1s; }
 .cert-card:nth-child(2) { animation-delay: 0.2s; }
+.cert-card:nth-child(3) { animation-delay: 0.3s; }
 
 /* Colored top accent bar */
 .cert-top-bar {
@@ -621,7 +622,7 @@
         105deg,
         transparent 35%,
         rgba(168, 85, 247, 0.18) 50%,
-        transparent 65%
+                                transparent 65%
     );
     transform: translateX(-100%);
     transition: transform 0.6s ease;
@@ -832,9 +833,9 @@
 }
 
 /* ════════════════════════════════════════════════════════════
-   RESPONSIVE — INDEX PAGE (style.css)
-   Breakpoints: 1280 | 1024 | 768 | 640 | 480 | 380
-   ════════════════════════════════════════════════════════════ */
+ *  RESPONSIVE — INDEX PAGE (style.css)
+ *  Breakpoints: 1280 | 1024 | 768 | 640 | 480 | 380
+ *  ════════════════════════════════════════════════════════════ */
 
 /* ── 1280px : Large desktop tightening ───────────────────── */
 @media (max-width: 1280px) {
